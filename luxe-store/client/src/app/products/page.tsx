@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { motion } from 'framer-motion';
 import { SlidersHorizontal, Grid3X3, LayoutList, X, ChevronDown } from 'lucide-react';
@@ -36,7 +36,7 @@ const allProducts: Product[] = [
   { _id: '6', name: 'Leather Crossbody Bag', slug: 'leather-crossbody-bag', description: 'Genuine leather crossbody bag.', shortDescription: '', price: 3999, salePrice: 2999, images: [{ url: 'https://images.unsplash.com/photo-1548036328-c9fa89b128fa?w=600', publicId: '' }], category: 'accessories', subcategory: 'bags', tags: [], variants: [{ _id: 'v6', size: 'One Size', color: 'Brown', stock: 7, sku: '' }], sizeChart: [], totalStock: 7, sold: 42, rating: 4.9, numReviews: 41, featured: true, isNew: true, isTrending: true, material: 'Leather', careInstructions: '', returnPolicy: '7 days return', exchangePolicy: 'Free exchange', codAvailable: true, freeShipping: true, freeShippingAbove: 999, active: true, createdAt: '2026-04-10' },
 ];
 
-export default function ProductsPage() {
+function ProductsContent() {
   const searchParams = useSearchParams();
   const [filtersOpen, setFiltersOpen] = useState(false);
   const [gridCols, setGridCols] = useState(3);
@@ -171,5 +171,13 @@ export default function ProductsPage() {
         )}
       </div>
     </div>
+  );
+}
+
+export default function ProductsPage() {
+  return (
+    <Suspense fallback={<div className="min-h-screen bg-cream flex items-center justify-center">Loading products...</div>}>
+      <ProductsContent />
+    </Suspense>
   );
 }
