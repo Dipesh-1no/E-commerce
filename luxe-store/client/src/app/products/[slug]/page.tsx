@@ -54,8 +54,8 @@ export default function ProductDetailPage() {
   const { toggle, has } = useWishlistStore();
   const isWished = has(product._id);
   const discount = getDiscountPercent(product.price, product.salePrice || product.price);
-  const sizes = [...new Set(product.variants.map(v => v.size))];
-  const colors = [...new Set(product.variants.map(v => v.color).filter(Boolean))];
+  const sizes = Array.from(new Set(product.variants.map(v => v.size)));
+  const colors = Array.from(new Set(product.variants.map(v => v.color).filter(Boolean)));
   const selectedVariant = product.variants.find(v => v.size === selectedSize && v.color === selectedColor);
 
   const handleAddToCart = () => {
