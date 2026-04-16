@@ -1,0 +1,158 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --font-display: 'Playfair Display', serif;
+  --font-body: 'Inter', sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  color: #1a1a1a;
+  background: #faf8f5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ─── Scrollbar ─── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #d4c4a8; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #bfa67e; }
+
+/* ─── Selection ─── */
+::selection { background: #c9a96e; color: white; }
+
+/* ─── Luxury Typography ─── */
+@layer base {
+  h1, h2, h3 { font-family: var(--font-display); }
+}
+
+/* ─── Custom Utilities ─── */
+@layer utilities {
+  .text-gradient {
+    background: linear-gradient(135deg, #c9a96e 0%, #e8d5a8 50%, #c9a96e 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  
+  .glass {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+  }
+
+  .glass-dark {
+    background: rgba(26, 26, 26, 0.85);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .luxe-shadow {
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.06);
+  }
+
+  .luxe-shadow-lg {
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+  }
+
+  .gold-border {
+    border: 1px solid #c9a96e;
+  }
+
+  .shimmer-bg {
+    background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+    background-size: 200% 100%;
+    animation: shimmer 2s linear infinite;
+  }
+}
+
+/* ─── Skeleton Loading ─── */
+.skeleton {
+  background: linear-gradient(90deg, #f5f0e8 25%, #e8dece 50%, #f5f0e8 75%);
+  background-size: 200% 100%;
+  animation: shimmer 2s linear infinite;
+  border-radius: 8px;
+}
+
+/* ─── Product Card Hover ─── */
+.product-card {
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.product-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+}
+.product-card:hover .product-image {
+  transform: scale(1.05);
+}
+.product-card .product-image {
+  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.product-card:hover .quick-actions {
+  opacity: 1;
+  transform: translateY(0);
+}
+.product-card .quick-actions {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: all 0.3s ease;
+}
+
+/* ─── Button Styles ─── */
+.btn-luxe {
+  @apply px-8 py-3 bg-charcoal text-white font-medium tracking-wider uppercase text-sm 
+         transition-all duration-300 hover:bg-gold hover:text-charcoal;
+}
+
+.btn-luxe-outline {
+  @apply px-8 py-3 border-2 border-charcoal text-charcoal font-medium tracking-wider uppercase text-sm
+         transition-all duration-300 hover:bg-charcoal hover:text-white;
+}
+
+.btn-gold {
+  @apply px-8 py-3 bg-gold text-charcoal font-semibold tracking-wider uppercase text-sm
+         transition-all duration-300 hover:bg-gold-light;
+}
+
+/* ─── Admin Sidebar ─── */
+.admin-sidebar {
+  transition: width 0.3s ease;
+}
+
+/* ─── Toast Styles ─── */
+.toast-luxe {
+  font-family: var(--font-body) !important;
+  border-radius: 12px !important;
+}
+
+/* ─── Mobile Bottom Nav ─── */
+@media (min-width: 768px) {
+  .mobile-bottom-nav { display: none !important; }
+}
+
+/* ─── Page Transitions ─── */
+.page-enter {
+  opacity: 0;
+  transform: translateY(10px);
+}
+.page-enter-active {
+  opacity: 1;
+  transform: translateY(0);
+  transition: all 0.4s ease;
+}
